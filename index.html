@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Node.js & npm Fundamentals</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">Node.js &amp; npm <span class="logo-sub">Fundamentals</span></span>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-green">Node.js</span>
+        <span class="badge badge-red">npm</span>
+        <span class="badge badge-blue">yarn</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <nav class="tabs" role="tablist" aria-label="Guide sections">
+      <button class="tab active" data-tab="concepts" role="tab" aria-selected="true">Core Concepts</button>
+      <button class="tab" data-tab="setup" role="tab" aria-selected="false">Project Setup</button>
+      <button class="tab" data-tab="commands" role="tab" aria-selected="false">npm Commands</button>
+      <button class="tab" data-tab="packagejson" role="tab" aria-selected="false">package.json</button>
+      <button class="tab" data-tab="scripts" role="tab" aria-selected="false">Scripts &amp; Yarn</button>
+    </nav>
+
+    <!-- CONCEPTS -->
+    <section id="tab-concepts" class="panel active" role="tabpanel">
+      <div class="grid-2">
+        <div class="card full-span">
+          <div class="card-header">
+            <span class="card-icon">🖥️</span>
+            <h2 class="card-title">What is Node.js?</h2>
+          </div>
+          <p class="card-body">
+            Node.js is a <strong>JavaScript runtime</strong> built on Chrome's V8 engine. It lets you run JavaScript
+            outside the browser — on your machine, a server, or in build tools.
+          </p>
+          <p class="card-body" style="margin-top:8px;">
+            Key properties: single-threaded, non-blocking I/O, event-driven. This makes it fast for I/O-heavy work
+            (APIs, file operations, real-time apps).
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">⬡</span>
+            <h2 class="card-title">What is npm?</h2>
+          </div>
+          <p class="card-body">npm = <strong>Node Package Manager</strong>. Ships with Node. It manages packages
+            (libraries) — install, update, remove — and runs scripts defined in <code>package.json</code>.</p>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">🔗</span>
+            <h2 class="card-title">What is yarn?</h2>
+          </div>
+          <p class="card-body">Yarn is an <strong>alternative package manager</strong> (by Meta). Same registry as npm,
+            faster installs via caching, deterministic lockfile (<code>yarn.lock</code>). Pick one per project.</p>
+        </div>
+      </div>
+
+      <div class="section-label">Live Demo — Node.js in your terminal</div>
+      <div class="terminal" id="demo-terminal">
+        <div class="t-bar">
+          <span class="t-dot red"></span>
+          <span class="t-dot yellow"></span>
+          <span class="t-dot green"></span>
+          <span class="t-label">bash</span>
+        </div>
+        <div class="t-body">
+          <div class="t-line">
+            <span class="t-prompt">$ </span><span class="t-cmd" id="demo-cmd"></span><span class="cursor"
+              id="cursor"></span>
+          </div>
+          <div id="demo-output"></div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="run-btn" data-demo="version">node --version</button>
+        <button class="run-btn" data-demo="hello">console.log()</button>
+        <button class="run-btn" data-demo="math">Math operations</button>
+        <button class="run-btn" data-demo="require">require() a module</button>
+      </div>
+    </section>
+
+    <!-- SETUP -->
+    <section id="tab-setup" class="panel" role="tabpanel">
+      <div class="section-label">Step-by-step: initialize a project</div>
+
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3 class="step-title">Create a folder</h3>
+          <p class="card-body">Make a directory and navigate into it.</p>
+          <div class="terminal small">
+            <div class="t-bar"><span class="t-dot red"></span><span class="t-dot yellow"></span><span
+                class="t-dot green"></span><span class="t-label">bash</span></div>
+            <div class="t-body">
+              <div class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">mkdir my-app &amp;&amp; cd
+                  my-app</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3 class="step-title">Initialize npm</h3>
+          <p class="card-body">Creates <code>package.json</code>. The <code>-y</code> flag skips all prompts.</p>
+          <div class="terminal small">
+            <div class="t-bar"><span class="t-dot red"></span><span class="t-dot yellow"></span><span
+                class="t-dot green"></span><span class="t-label">bash</span></div>
+            <div class="t-body">
+              <div class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">npm init -y</span></div>
+              <div class="t-line"><span class="t-out">Wrote to /my-app/package.json:</span></div>
+              <div class="t-line"><span class="t-info">{ "name": "my-app", "version": "1.0.0", ... }</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3 class="step-title">Install a package</h3>
+          <p class="card-body">Example: install <code>express</code> as a production dependency.</p>
+          <div class="terminal small">
+            <div class="t-bar"><span class="t-dot red"></span><span class="t-dot yellow"></span><span
+                class="t-dot green"></span><span class="t-label">bash</span></div>
+            <div class="t-body">
+              <div class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">npm install express</span></div>
+              <div class="t-line"><span class="t-out">added 57 packages in 2.3s</span></div>
+              <div class="t-line"><span class="t-success">✓ express added to node_modules/</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3 class="step-title">Folder structure after init</h3>
+          <div class="file-tree">
+            <div class="ft-line"><span class="ft-folder">my-app/</span></div>
+            <div class="ft-line ft-indent">├── <span class="ft-special">node_modules/</span> <span class="ft-comment">#
+                never commit this</span></div>
+            <div class="ft-line ft-indent">├── <span class="ft-file">package.json</span> <span class="ft-comment">#
+                project config</span></div>
+            <div class="ft-line ft-indent">├── <span class="ft-file">package-lock.json</span> <span class="ft-comment">#
+                exact versions (commit this)</span></div>
+            <div class="ft-line ft-indent">└── <span class="ft-file">index.js</span> <span class="ft-comment"># your
+                entry point</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card" style="border-color: #2D3E2D;">
+        <div class="step-num" style="background:#1A3622; color:#39D353;">✓</div>
+        <div class="step-content">
+          <h3 class="step-title">.gitignore — always add this</h3>
+          <div class="terminal small">
+            <div class="t-bar"><span class="t-dot red"></span><span class="t-dot yellow"></span><span
+                class="t-dot green"></span><span class="t-label">.gitignore</span></div>
+            <div class="t-body">
+              <div class="t-line"><span class="t-out"># Dependencies</span></div>
+              <div class="t-line"><span class="t-cmd">node_modules/</span></div>
+              <div class="t-line"><span class="t-out"># Environment variables</span></div>
+              <div class="t-line"><span class="t-cmd">.env</span></div>
+              <div class="t-line"><span class="t-out"># Build output</span></div>
+              <div class="t-line"><span class="t-cmd">dist/</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMANDS -->
+    <section id="tab-commands" class="panel" role="tabpanel">
+      <div class="section-label">Essential npm commands</div>
+
+      <div class="cmd-group">
+        <div class="cmd-group-header"><span class="badge badge-green">Install</span></div>
+        <div class="cmd-table">
+          <div class="cmd-row"><code>npm install</code><span class="cmd-desc">Install all deps from package.json (after
+              cloning a repo)</span></div>
+          <div class="cmd-row"><code>npm install express</code><span class="cmd-desc">Add a package to
+              dependencies</span></div>
+          <div class="cmd-row"><code>npm install -D nodemon</code><span class="cmd-desc">Add as devDependency (only
+              needed in development)</span></div>
+          <div class="cmd-row"><code>npm install -g typescript</code><span class="cmd-desc">Install globally (available
+              in any project)</span></div>
+        </div>
+      </div>
+
+      <div class="cmd-group">
+        <div class="cmd-group-header"><span class="badge badge-red">Remove</span></div>
+        <div class="cmd-table">
+          <div class="cmd-row"><code>npm uninstall express</code><span class="cmd-desc">Remove a package and update
+              package.json</span></div>
+        </div>
+      </div>
+
+      <div class="cmd-group">
+        <div class="cmd-group-header"><span class="badge badge-blue">Info</span></div>
+        <div class="cmd-table">
+          <div class="cmd-row"><code>npm list</code><span class="cmd-desc">Show installed packages in current
+              project</span></div>
+          <div class="cmd-row"><code>npm outdated</code><span class="cmd-desc">Check which packages have newer
+              versions</span></div>
+          <div class="cmd-row"><code>npm audit</code><span class="cmd-desc">Check for security vulnerabilities</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmd-group">
+        <div class="cmd-group-header"><span class="badge badge-amber">Update</span></div>
+        <div class="cmd-table">
+          <div class="cmd-row"><code>npm update</code><span class="cmd-desc">Update all packages within their allowed
+              version ranges</span></div>
+          <div class="cmd-row"><code>npm update express</code><span class="cmd-desc">Update a specific package</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label">deps vs devDeps — what's the difference?</div>
+      <div class="terminal">
+        <div class="t-bar"><span class="t-dot red"></span><span class="t-dot yellow"></span><span
+            class="t-dot green"></span><span class="t-label">concept</span></div>
+        <div class="t-body">
+          <div class="t-line"><span class="t-info">dependencies</span> <span class="t-out">→ code your app needs to RUN
+              in production</span></div>
+          <div class="t-line"><span class="t-out"> e.g. express, react, axios</span></div>
+          <div class="t-line">&nbsp;</div>
+          <div class="t-line"><span class="t-warn">devDependencies</span> <span class="t-out">→ tools only needed during
+              development</span></div>
+          <div class="t-line"><span class="t-out"> e.g. nodemon, eslint, typescript, jest</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGE.JSON -->
+    <section id="tab-packagejson" class="panel" role="tabpanel">
+      <div class="section-label">Anatomy of package.json</div>
+      <div class="terminal">
+        <div class="t-bar"><span class="t-dot red"></span><span class="t-dot yellow"></span><span
+            class="t-dot green"></span><span class="t-label">package.json</span></div>
+        <div class="t-body json">
+          <div class="t-line"><span class="jp">{</span></div>
+          <div class="t-line">&nbsp;&nbsp;<span class="jk">"name"</span><span class="jp">:</span> <span
+              class="jv-s">"my-app"</span><span class="jp">,</span> <span class="t-out cmt">← project name (lowercase,
+              no spaces)</span></div>
+          <div class="t-line">&nbsp;&nbsp;<span class="jk">"version"</span><span class="jp">:</span> <span
+              class="jv-s">"1.0.0"</span><span class="jp">,</span> <span class="t-out cmt">← semver:
+              MAJOR.MINOR.PATCH</span></div>
+          <div class="t-line">&nbsp;&nbsp;<span class="jk">"description"</span><span class="jp">:</span> <span
+              class="jv-s">"My Node app"</span><span class="jp">,</span></div>
+          <div class="t-line">&nbsp;&nbsp;<span class="jk">"main"</span><span class="jp">:</span> <span
+              class="jv-s">"index.js"</span><span class="jp">,</span> <span class="t-out cmt">← entry point file</span>
+          </div>
+          <div class="t-line">&nbsp;&nbsp;<span class="jk">"scripts"</span><span class="jp">:</span> <span
+              class="jp">{</span> <span class="t-out cmt">← runnable commands</span></div>
+          <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="jk">"start"</span><span class="jp">:</span> <span
+              class="jv-s">"node index.js"</span><span class="jp">,</span></div>
+          <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="jk">"dev"</span><span class="jp">:</span> <span
+              class="jv-s">"nodemon index.js"</span></div>
+          <div class="t-line">&nbsp;&nbsp;<span class="jp">},</span></div>
+          <div class="t-line">&nbsp;&nbsp;<span class="jk">"dependencies"</span><span class="jp">:</span> <span
+              class="jp">{</span> <span class="t-out cmt">← production packages</span></div>
+          <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="jk">"express"</span><span class="jp">:</span> <span
+              class="jv-s">"^4.18.2"</span></div>
+          <div class="t-line">&nbsp;&nbsp;<span class="jp">},</span></div>
+          <div class="t-line">&nbsp;&nbsp;<span class="jk">"devDependencies"</span><span class="jp">:</span> <span
+              class="jp">{</span> <span class="t-out cmt">← dev-only packages</span></div>
+          <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="jk">"nodemon"</span><span class="jp">:</span> <span
+              class="jv-s">"^3.0.1"</span></div>
+          <div class="t-line">&nbsp;&nbsp;<span class="jp">},</span></div>
+          <div class="t-line">&nbsp;&nbsp;<span class="jk">"engines"</span><span class="jp">:</span> <span
+              class="jp">{</span> <span class="t-out cmt">← optional: specify Node version</span></div>
+          <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="jk">"node"</span><span class="jp">:</span> <span
+              class="jv-s">"&gt;=18.0.0"</span></div>
+          <div class="t-line">&nbsp;&nbsp;<span class="jp">}</span></div>
+          <div class="t-line"><span class="jp">}</span></div>
+        </div>
+      </div>
+
+      <div class="section-label">Semver version ranges</div>
+      <div class="card">
+        <div class="semver-table">
+          <div class="sv-row"><code class="sv-amber">"express": "4.18.2"</code><span class="sv-arrow">→</span><span
+              class="card-body">Exact version only</span></div>
+          <div class="sv-row"><code class="sv-blue">"express": "^4.18.2"</code><span class="sv-arrow">→</span><span
+              class="card-body">Any 4.x.x (compatible changes allowed)</span></div>
+          <div class="sv-row"><code class="sv-green">"express": "~4.18.2"</code><span class="sv-arrow">→</span><span
+              class="card-body">Any 4.18.x (patch fixes only)</span></div>
+          <div class="sv-row"><code class="sv-red">"express": "*"</code><span class="sv-arrow">→</span><span
+              class="card-body">Latest (avoid — unpredictable)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCRIPTS & YARN -->
+    <section id="tab-scripts" class="panel" role="tabpanel">
+      <div class="section-label">npm scripts</div>
+      <div class="card">
+        <p class="card-body" style="margin-bottom:12px;">Scripts in <code>package.json</code> let you run commands with
+          short aliases instead of typing full paths.</p>
+        <div class="terminal small">
+          <div class="t-bar"><span class="t-dot red"></span><span class="t-dot yellow"></span><span
+              class="t-dot green"></span><span class="t-label">package.json → scripts</span></div>
+          <div class="t-body">
+            <div class="t-line"><span class="jk">"start"</span><span class="jp">:</span> <span class="jv-s">"node
+                index.js"</span></div>
+            <div class="t-line"><span class="jk">"dev"</span><span class="jp">:</span> <span class="jv-s">"nodemon
+                src/index.ts"</span></div>
+            <div class="t-line"><span class="jk">"build"</span><span class="jp">:</span> <span class="jv-s">"tsc"</span>
+            </div>
+            <div class="t-line"><span class="jk">"test"</span><span class="jp">:</span> <span class="jv-s">"jest"</span>
+            </div>
+            <div class="t-line"><span class="jk">"lint"</span><span class="jp">:</span> <span class="jv-s">"eslint
+                src/**/*.ts"</span></div>
+          </div>
+        </div>
+        <div class="terminal small" style="margin-top:10px;">
+          <div class="t-bar"><span class="t-dot red"></span><span class="t-dot yellow"></span><span
+              class="t-dot green"></span><span class="t-label">bash — running scripts</span></div>
+          <div class="t-body">
+            <div class="t-line"><span class="t-out"># All custom scripts need "run":</span></div>
+            <div class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">npm run dev</span></div>
+            <div class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">npm run build</span></div>
+            <div class="t-line"><span class="t-out"># "start" and "test" are special — no "run" needed:</span></div>
+            <div class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">npm start</span></div>
+            <div class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">npm test</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label">npm vs yarn — command reference</div>
+      <div class="diff-grid">
+        <div class="diff-side">
+          <div class="diff-header npm">npm</div>
+          <div class="terminal small" style="border-radius:0 0 10px 10px; margin-top:0;">
+            <div class="t-body">
+              <div class="t-line"><span class="t-cmd">npm install</span></div>
+              <div class="t-line"><span class="t-cmd">npm install pkg</span></div>
+              <div class="t-line"><span class="t-cmd">npm install -D pkg</span></div>
+              <div class="t-line"><span class="t-cmd">npm uninstall pkg</span></div>
+              <div class="t-line"><span class="t-cmd">npm run dev</span></div>
+              <div class="t-line"><span class="t-cmd">npm start</span></div>
+              <div class="t-line"><span class="t-cmd">npm init -y</span></div>
+              <div class="t-line"><span class="t-out">→ package-lock.json</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="diff-side">
+          <div class="diff-header yarn">yarn</div>
+          <div class="terminal small" style="border-radius:0 0 10px 10px; margin-top:0;">
+            <div class="t-body">
+              <div class="t-line"><span class="t-cmd">yarn</span></div>
+              <div class="t-line"><span class="t-cmd">yarn add pkg</span></div>
+              <div class="t-line"><span class="t-cmd">yarn add -D pkg</span></div>
+              <div class="t-line"><span class="t-cmd">yarn remove pkg</span></div>
+              <div class="t-line"><span class="t-cmd">yarn dev</span></div>
+              <div class="t-line"><span class="t-cmd">yarn start</span></div>
+              <div class="t-line"><span class="t-cmd">yarn init -y</span></div>
+              <div class="t-line"><span class="t-out">→ yarn.lock</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card tip-card">
+        <div class="card-header">
+          <span class="card-icon">💡</span>
+          <h3 class="card-title">Which should you use?</h3>
+        </div>
+        <p class="card-body">Both work from the same registry (npmjs.com). <strong>npm</strong> comes pre-installed with
+          Node — zero setup, good default. <strong>yarn</strong> is faster for large projects. When working on an
+          existing project, always match what the repo already uses — check for <code>yarn.lock</code> or
+          <code>package-lock.json</code>.
+        </p>
+      </div>
+
+      <div class="section-label">Pre/post hooks</div>
+      <div class="terminal">
+        <div class="t-bar"><span class="t-dot red"></span><span class="t-dot yellow"></span><span
+            class="t-dot green"></span><span class="t-label">package.json</span></div>
+        <div class="t-body">
+          <div class="t-line"><span class="t-out"># npm auto-runs "pre" and "post" scripts:</span></div>
+          <div class="t-line"><span class="jk">"prebuild"</span><span class="jp">:</span> <span class="jv-s">"rimraf
+              dist"</span> <span class="t-out cmt">← runs BEFORE "build"</span></div>
+          <div class="t-line"><span class="jk">"build"</span><span class="jp">:</span> <span class="jv-s">"tsc"</span>
+          </div>
+          <div class="t-line"><span class="jk">"postbuild"</span><span class="jp">:</span> <span class="jv-s">"echo
+              Done!"</span> <span class="t-out cmt">← runs AFTER "build"</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Node.js &amp; npm Fundamentals &nbsp;·&nbsp;</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>
